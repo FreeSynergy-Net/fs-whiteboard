@@ -19,7 +19,7 @@ contract = "board@>=0.0.1, <0.1.0"
 elem = "requires:2"
 contract = "drawing@>=0.0.1, <0.1.0"
 
-# Source 1: the places of the cards of one board with free placement (x, y, width, height, front).
+# Source 1: the places of the cards of one board with free placement (x, y, width, height, z as a rank key).
 [[source]]
 elem = "source:1"
 n = 1
