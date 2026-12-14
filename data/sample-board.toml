@@ -1,0 +1,54 @@
+# Sample whiteboard (import data, TOML): a board with free placement, 6 cards and 2 connectors. Written for FreeSynergy, CC0 1.0.
+# INTERIM: the module board ships no free-placement sample yet (its sample is the column board of the tasks); when it does, this file is removed
+# and the form points there (card in CHECKLIST.md). Cards are REFERENCES to objects (kind + id), never copies; every number is an exact decimal
+# written as text. A style is only a NAME of the style layer (stroke.default), no colour is written here.
+
+[[board]]
+id = "board-sample-whiteboard"
+name = { en = "Sample whiteboard", de = "Beispiel-Whiteboard" }
+placement = "free"
+
+[[board.card]]
+id = "card-1"
+ref = { kind = "Note", id = "note-idea" }
+place = { x = "40", y = "40", width = "200", height = "120" }
+
+[[board.card]]
+id = "card-2"
+ref = { kind = "Note", id = "note-question" }
+place = { x = "320", y = "40", width = "200", height = "120" }
+
+[[board.card]]
+id = "card-3"
+ref = { kind = "Task", id = "task-draft" }
+place = { x = "40", y = "240", width = "200", height = "120" }
+
+[[board.card]]
+id = "card-4"
+ref = { kind = "Task", id = "task-review" }
+place = { x = "320", y = "240", width = "200", height = "120" }
+
+[[board.card]]
+id = "card-5"
+ref = { kind = "Note", id = "note-result" }
+place = { x = "600", y = "140", width = "200", height = "120" }
+
+# A Drawing card by reference: the object is the sample drawing "House" of the module drawing (drawing-house, its catalog/data samples).
+[[board.card]]
+id = "card-6"
+ref = { kind = "Drawing", id = "drawing-house" }
+place = { x = "600", y = "320", width = "200", height = "160", front = "true" }
+
+[[board.connector]]
+id = "connector-1"
+from = "card-1"
+to = "card-3"
+label = { en = "leads to", de = "führt zu" }
+style = "stroke.default"
+
+[[board.connector]]
+id = "connector-2"
+from = "card-3"
+to = "card-5"
+label = { en = "gives", de = "ergibt" }
+style = "stroke.default"

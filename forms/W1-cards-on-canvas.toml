@@ -1,0 +1,130 @@
+# forms description of the frontend "whiteboard-canvas": ONE board with free placement shown on the canvas (form cards-on-canvas, scope places:<board> and connectors:<board>).
+# IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Description only, no code. Written 14.12.2026 (AI help: Claude Sonnet 5.5), modelled on fs-data/forms/T-F1-table.toml (slice W1 of CUT-whiteboard-drawing).
+# Commands are the keys of the module board: place.set, connector.add, connector.edit, connector.remove; the Drawing card is a reference to an object of the module drawing (drawing.get).
+# Words are text objects in texts/ (en, de). Icon names (freedesktop) are in the comments of texts/en.mf2, never files.
+# UNVERIFIED against the real block catalog (not run yet): form cards-on-canvas (not in the board catalog/forms.json yet) and block "canvas" (fs-components-canvas, not built): cards in CHECKLIST.md.
+schema = 4
+kind = "frontend"
+id = "whiteboard-canvas"
+extends = "net.freesynergy.Whiteboard"
+exec = "fs-forms-run"
+title = "whiteboard-title"
+style = "default"
+
+[[requires]]
+elem = "requires:1"
+contract = "board@>=0.0.1, <0.1.0"
+
+[[requires]]
+elem = "requires:2"
+contract = "drawing@>=0.0.1, <0.1.0"
+
+# Source 1: the places of the cards of one board with free placement (x, y, width, height, front).
+[[source]]
+elem = "source:1"
+n = 1
+contract = "board@>=0.0.1, <0.1.0"
+type = "Board"
+scope = "places"
+
+# Source 2: the connectors of that board (from, to, label, style name; a connector whose card is gone stays and is marked dangling).
+[[source]]
+elem = "source:2"
+n = 2
+contract = "board@>=0.0.1, <0.1.0"
+type = "Board"
+scope = "connectors"
+
+[[menu]]
+elem = "menu:0"
+kind = "standard-program"
+
+[[menu]]
+elem = "menu:1"
+kind = "menu"
+label = "menu-board"
+
+[[menu.entries]]
+elem = "menu:1.0"
+kind = "command"
+label = "menu-connect"
+source = 2
+command = "connector.add"
+key = "ctrl+k"
+
+[[menu]]
+elem = "menu:9"
+kind = "standard-help"
+
+[[page]]
+elem = "page:board"
+page = "board"
+frame = "workbench"
+navigation = "single"
+
+# The canvas places every card at its stored place; pan and zoom are the component's. A Drawing card is a card whose object is a drawing.
+[[page.place]]
+elem = "block:board/main"
+at = "main"
+block = "canvas"
+source = 1
+
+[[page.place]]
+elem = "block:board/empty"
+at = "empty"
+block = "empty-state"
+title = "whiteboard-empty-title"
+text = "whiteboard-empty-text"
+
+[[page.place]]
+elem = "block:board/partial"
+at = "partial"
+block = "partial-notice"
+
+# Dragging or resizing a card (event CardPlaced: card, x, y, width, height) writes only that card.
+[[action]]
+elem = "action:card-place"
+at = "block:board/main"
+trigger = "card-placed"
+source = 1
+command = "place.set"
+
+# Drawing an arrow from one card to another (event ConnectorAdded) adds a connector.
+[[action]]
+elem = "action:connector-add"
+at = "block:board/main"
+trigger = "connector-added"
+source = 2
+command = "connector.add"
+
+# Changing the label or the ends of an arrow (event ConnectorEdited).
+[[action]]
+elem = "action:connector-edit"
+at = "block:board/main"
+trigger = "connector-edited"
+source = 2
+command = "connector.edit"
+
+# Deleting an arrow (event ConnectorRemoveRequested): the only way a connector is deleted.
+[[action]]
+elem = "action:connector-remove"
+at = "block:board/main"
+trigger = "connector-remove-requested"
+source = 2
+command = "connector.remove"
+
+[[view]]
+elem = "view:board"
+view = "canvas"
+
+# Sample data: a sample whiteboard of 6 cards and 2 connectors, one card a Drawing by reference. Defined ONCE in data/sample-board.toml of this repo
+# (the module board ships no free-placement sample yet); this window only points to it.
+[sample]
+seed = 43
+anchor = { month = "2026-12", zone = "Europe/Berlin" }
+
+[[sample.set]]
+source = 1
+form = "cards-on-canvas@^1.0.0"
+type = "Board"
+data = "data/sample-board.toml"

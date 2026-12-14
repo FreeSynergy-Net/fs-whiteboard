@@ -1,0 +1,23 @@
+# Release of the whiteboard package fs-whiteboard on a version tag (fs-tool-release caller, pinned): ONE noarch RPM `fs-whiteboard` (kind data, built from scaffold.toml) and one Windows MSI.
+# No binary, no Cargo package: the program is data (forms/, texts/) plus the modules named in scaffold.toml.
+name: release
+on:
+  push: { tags: ["v*"] }
+permissions:
+  actions: read
+  contents: write
+  id-token: write
+  attestations: write
+  packages: write
+jobs:
+  release:
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@e701f1c18eb55c68d5448cda6a2c41e3fbd703da
+    with:
+      kind: data
+      name: fs-whiteboard
+      binaries: ""
+      macos: false
+      windows-targets: "x86_64"
+    secrets:
+      GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+      GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}

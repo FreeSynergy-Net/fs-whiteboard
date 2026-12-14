@@ -1,0 +1,47 @@
+# Blueprint of fs-whiteboard (schema 2). Description-only package (rule 12: a program holds descriptions only).
+# Slice W1 (14.12.2026): one board on a canvas; cards at free places, connectors between cards, a Drawing card by reference.
+# Nothing is visible until the canvas component fs-components-canvas exists (not built yet, see CHECKLIST.md).
+schema = 2
+
+[program]
+name = "whiteboard"
+version = "0.0.1"
+skeleton = "0.1.0"
+capability = "whiteboards"
+categories = ["Office", "Graphics"]
+summary = { en = "A board with free placement", de = "Ein Board mit freier Platzierung" }
+description = { en = "Place drawings, notes and cards freely on a canvas and connect them with arrows.", de = "Zeichnungen, Notizen und Karten frei auf einer Fläche platzieren und mit Pfeilen verbinden." }
+
+# The arrangement: module board (repo fs-module-board; until it is merged: branch unreviewed/wb2b-read-scope, head 9840c24).
+# Capability keys used here: place.set (put a card at x, y, width, height, optional front), connector.add, connector.edit, connector.remove,
+# board.create (with placement = free); read scopes places:<board> and connectors:<board>. A board with free placement refuses card.move and lane.*.
+[[module]]
+name = "board"
+kind = "standard"
+version = "0.0.1"
+
+# The vector content: module drawing (repo fs-module-drawing; until it is merged: branch unreviewed/d1-drawing-kind, head b03a095).
+# Capability keys used here: drawing.list, drawing.get (read only in slice D1). A drawing is placed on a board by reference.
+[[module]]
+name = "drawing"
+kind = "standard"
+version = "0.0.1"
+
+# The canvas (pan, zoom, children at positions): component fs-components-canvas of fs-kernel-components. NOT BUILT YET (card for c4); no rev is named.
+[[module]]
+name = "canvas"
+kind = "component"
+version = "0.0.0"
+
+[[type]]
+name = "Board"
+module = "board"
+
+[[type]]
+name = "Drawing"
+module = "drawing"
+
+[[frontend]]
+standard = "whiteboard-canvas"
+layout = "forms/W1-cards-on-canvas.toml"
+covers = "all"

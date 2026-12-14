@@ -1,0 +1,7 @@
+# Words of the whiteboard program (Unicode MessageFormat 2), one entry per key used in forms/. Source of truth; `fs-release pack-texts` packs it.
+# Icon names (freedesktop): insert-link (Connect cards), edit-delete (Remove arrow). No icon files here.
+whiteboard-title = FreeSynergy Whiteboard
+menu-board = Board
+menu-connect = Connect cards
+whiteboard-empty-title = Nothing on the board
+whiteboard-empty-text = Place a card on the board to start.
