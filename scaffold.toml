@@ -12,9 +12,9 @@ categories = ["Office", "Graphics"]
 summary = { en = "A board with free placement", de = "Ein Board mit freier Platzierung" }
 description = { en = "Place drawings, notes and cards freely on a canvas and connect them with arrows.", de = "Zeichnungen, Notizen und Karten frei auf einer Fläche platzieren und mit Pfeilen verbinden." }
 
-# The arrangement: module board (repo fs-module-board; until it is merged: branch unreviewed/wb2b-read-scope, head 9840c24).
-# Capability keys used here: place.set (put a card at x, y, width, height, optional front), connector.add, connector.edit, connector.remove,
-# board.create (with placement = free); read scopes places:<board> and connectors:<board>. A board with free placement refuses card.move and lane.*.
+# The arrangement: module board (repo fs-module-board; until it is merged: branch unreviewed/wb2b-read-scope, head 2c45446).
+# Capability keys used here: board.place.set (put a card at x, y, width, height, optional front), board.connector.add, board.connector.edit, board.connector.remove,
+# board.create (with placement = free); read scopes board-places:<board> and board-connectors:<board>. A board with free placement refuses card.move and lane.*.
 [[module]]
 name = "board"
 kind = "standard"

@@ -1,6 +1,6 @@
-# forms description of the frontend "whiteboard-canvas": ONE board with free placement shown on the canvas (form cards-on-canvas, scope places:<board> and connectors:<board>).
+# forms description of the frontend "whiteboard-canvas": ONE board with free placement shown on the canvas (form cards-on-canvas, scope board-places:<board> and board-connectors:<board>).
 # IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Description only, no code. Written 14.12.2026 (AI help: Claude Sonnet 5.5), modelled on fs-data/forms/T-F1-table.toml (slice W1 of CUT-whiteboard-drawing).
-# Commands are the keys of the module board: place.set, connector.add, connector.edit, connector.remove; the Drawing card is a reference to an object of the module drawing (drawing.get).
+# Commands are the keys of the module board: board.place.set, board.connector.add, board.connector.edit, board.connector.remove; the Drawing card is a reference to an object of the module drawing (drawing.get).
 # Words are text objects in texts/ (en, de). Icon names (freedesktop) are in the comments of texts/en.mf2, never files.
 # UNVERIFIED against the real block catalog (not run yet): form cards-on-canvas (not in the board catalog/forms.json yet) and block "canvas" (fs-components-canvas, not built): cards in CHECKLIST.md.
 schema = 4
@@ -25,7 +25,7 @@ elem = "source:1"
 n = 1
 contract = "board@>=0.0.1, <0.1.0"
 type = "Board"
-scope = "places"
+scope = "board-places"
 
 # Source 2: the connectors of that board (from, to, label, style name; a connector whose card is gone stays and is marked dangling).
 [[source]]
@@ -33,7 +33,7 @@ elem = "source:2"
 n = 2
 contract = "board@>=0.0.1, <0.1.0"
 type = "Board"
-scope = "connectors"
+scope = "board-connectors"
 
 [[menu]]
 elem = "menu:0"
@@ -49,7 +49,7 @@ elem = "menu:1.0"
 kind = "command"
 label = "menu-connect"
 source = 2
-command = "connector.add"
+command = "board.connector.add"
 key = "ctrl+k"
 
 [[menu]]
@@ -87,7 +87,7 @@ elem = "action:card-place"
 at = "block:board/main"
 trigger = "card-placed"
 source = 1
-command = "place.set"
+command = "board.place.set"
 
 # Drawing an arrow from one card to another (event ConnectorAdded) adds a connector.
 [[action]]
@@ -95,7 +95,7 @@ elem = "action:connector-add"
 at = "block:board/main"
 trigger = "connector-added"
 source = 2
-command = "connector.add"
+command = "board.connector.add"
 
 # Changing the label or the ends of an arrow (event ConnectorEdited).
 [[action]]
@@ -103,7 +103,7 @@ elem = "action:connector-edit"
 at = "block:board/main"
 trigger = "connector-edited"
 source = 2
-command = "connector.edit"
+command = "board.connector.edit"
 
 # Deleting an arrow (event ConnectorRemoveRequested): the only way a connector is deleted.
 [[action]]
@@ -111,7 +111,7 @@ elem = "action:connector-remove"
 at = "block:board/main"
 trigger = "connector-remove-requested"
 source = 2
-command = "connector.remove"
+command = "board.connector.remove"
 
 [[view]]
 elem = "view:board"

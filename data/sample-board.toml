@@ -20,12 +20,12 @@ place = { x = "320", y = "40", width = "200", height = "120" }
 
 [[board.card]]
 id = "card-3"
-ref = { kind = "Task", id = "task-draft" }
+ref = { kind = "Task", id = "101" } # sample task "kartons" (slug) of fs-tasks-testdata
 place = { x = "40", y = "240", width = "200", height = "120" }
 
 [[board.card]]
 id = "card-4"
-ref = { kind = "Task", id = "task-review" }
+ref = { kind = "Task", id = "102" } # sample task "mietvertrag" (slug) of fs-tasks-testdata
 place = { x = "320", y = "240", width = "200", height = "120" }
 
 [[board.card]]
@@ -37,7 +37,7 @@ place = { x = "600", y = "140", width = "200", height = "120" }
 [[board.card]]
 id = "card-6"
 ref = { kind = "Drawing", id = "drawing-house" }
-place = { x = "600", y = "320", width = "200", height = "160", front = "true" }
+place = { x = "600", y = "320", width = "200", height = "160" }
 
 [[board.connector]]
 id = "connector-1"
