@@ -85,7 +85,7 @@ block = "partial-notice"
 [[action]]
 elem = "action:card-place"
 at = "block:board/main"
-trigger = "card-placed"
+trigger = "move"
 source = 1
 command = "board.place.set"
 
@@ -93,7 +93,7 @@ command = "board.place.set"
 [[action]]
 elem = "action:connector-add"
 at = "block:board/main"
-trigger = "connector-added"
+trigger = "connect"
 source = 2
 command = "board.connector.add"
 
@@ -101,17 +101,11 @@ command = "board.connector.add"
 [[action]]
 elem = "action:connector-edit"
 at = "block:board/main"
-trigger = "connector-edited"
+trigger = "connector-edit"
 source = 2
 command = "board.connector.edit"
 
 # Deleting an arrow (event ConnectorRemoveRequested): the only way a connector is deleted.
-[[action]]
-elem = "action:connector-remove"
-at = "block:board/main"
-trigger = "connector-remove-requested"
-source = 2
-command = "board.connector.remove"
 
 [[view]]
 elem = "view:board"
