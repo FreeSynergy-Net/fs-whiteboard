@@ -121,4 +121,65 @@ anchor = { month = "2026-12", zone = "Europe/Berlin" }
 source = 1
 form = "cards-on-canvas@^1.0.0"
 type = "Board"
-data = "data/sample-board.toml"
+
+# Interim words for the window: the host reads only [[message]] rows of the description today (the reader of text objects, texts/*.mf2, is a card in CHECKLIST.md). The text of each key stays defined in texts/; these rows copy it and end with that reader.
+
+[[message]]
+elem = "message:whiteboard-title/de"
+key = "whiteboard-title"
+lang = "de"
+text = "FreeSynergy Whiteboard"
+
+[[message]]
+elem = "message:whiteboard-title/en"
+key = "whiteboard-title"
+lang = "en"
+text = "FreeSynergy Whiteboard"
+
+[[message]]
+elem = "message:menu-board/de"
+key = "menu-board"
+lang = "de"
+text = "Board"
+
+[[message]]
+elem = "message:menu-board/en"
+key = "menu-board"
+lang = "en"
+text = "Board"
+
+[[message]]
+elem = "message:menu-connect/de"
+key = "menu-connect"
+lang = "de"
+text = "Karten verbinden"
+
+[[message]]
+elem = "message:menu-connect/en"
+key = "menu-connect"
+lang = "en"
+text = "Connect cards"
+
+[[message]]
+elem = "message:whiteboard-empty-title/de"
+key = "whiteboard-empty-title"
+lang = "de"
+text = "Nichts auf dem Board"
+
+[[message]]
+elem = "message:whiteboard-empty-title/en"
+key = "whiteboard-empty-title"
+lang = "en"
+text = "Nothing on the board"
+
+[[message]]
+elem = "message:whiteboard-empty-text/de"
+key = "whiteboard-empty-text"
+lang = "de"
+text = "Platziere eine Karte auf dem Board, um zu beginnen."
+
+[[message]]
+elem = "message:whiteboard-empty-text/en"
+key = "whiteboard-empty-text"
+lang = "en"
+text = "Place a card on the board to start."
