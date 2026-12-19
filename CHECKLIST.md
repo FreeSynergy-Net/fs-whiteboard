@@ -13,3 +13,7 @@
 - [ ] Add `[contract]` and `[ci]` blocks of scaffold.toml once the module contracts have ids and the CI pin is chosen
 - [ ] Sample data: the Note refs (`note-idea`, `note-question`, `note-result`) in `data/sample-board.toml` are placeholders (no notes module or note sample exists); the Task refs use the task sample ids 101 and 102 of fs-tasks-testdata. Replace when a notes module ships samples; `z` is left out until the board sample shows the rank key text.
 - [ ] capabilities.txt lines for the topic `whiteboards` and the four board keys `board.place.set`, `board.connector.add`, `board.connector.edit`, `board.connector.remove` (c3 row 5f)
+
+- [ ] 19.12. Not released (needs real building): the description is stale against the released modules (fs-module-board is tagged v0.1.0, scaffold says 0.0.1; fs-module-drawing v0.0.2; the read scopes board-places/board-connectors and the form cards-on-canvas@1.0.0 are not checked against them), and the capability `whiteboards` is not in the blueprint catalog of fs-tool-release (capability-unknown, as `drawing` was).
+
+- [ ] 19.12. When done: re-pin the modules and the tool, regenerate with fs-blueprint, then release like fs-draw 0.0.4 (working version, not tried).
